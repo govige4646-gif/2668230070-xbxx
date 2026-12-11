@@ -1,0 +1,104 @@
+﻿<ThingDefs><List>
+	<ThingDef Type="Building" Name="Door_WanYao" Parent="DoorBase">		<!--解锁轶闻不可燃烧-->		
+		<TexPath>res/Sprs/buildingnew/building_door01</TexPath>
+		<ThingName>门</ThingName>
+		<Frags>	
+			<li Frag="House" /><!-- 房子 -->
+		</Frags>
+		<Tags><!-- 小乾坤界标签 -->
+			<Tag Name="_WONDER" Level="1"/><!-- 奇观 -->
+			<Tag Name="SleeveSpace" Level="1"/><!-- 芥子空间 -->
+			<Tag Name="Refining" Level="10"/><!-- 炼宝 -->
+			<Tag Name="ItemShelf" Level="1"/><!-- 置物台 特殊 -->
+			<Tag Name="Bury" Level="1"/><!-- 可用于埋葬 -->
+			<Tag Name="FenMu_FSZW" Level="1"/><!-- 坟墓出尸体 -->
+			<Tag Name="ForFun" Level="1"/><!-- 可用于娱乐 -->
+			<Tag Name="BasePractice" Level="10"/><!-- 可用于筑基 -->
+			<Tag Name="AtkPractice" Level="1"/><!-- 可打拳 -->
+			<Tag Name="Sleep" Level="1"/><!-- 可用于睡眠 -->
+			<Tag Name="Practice" Level="1"/><!-- 可用于修炼 -->
+			<Tag Name="Sitable" Level="1"/><!-- 可用于坐下 -->
+			<Tag Name="Zhong" Level="1"/><!-- 警钟 -->
+			<Tag Name="_LsDogHouse" Level="1"/>
+			<Tag Name="_LSSTONE" Level="1"/>
+			<Tag Name="FoxStone" Level="1"/>
+			<Tag Name="DogStone" Level="1"/>
+			<Tag Name="DragonStone" Level="1"/>
+			<Tag Name="PhoenixStone" Level="1"/>
+		</Tags>
+
+		<SelectAble>1</SelectAble>		<!--可被选择-->
+		<CastShadow>0</CastShadow>		<!--阴影-->
+		<BlockLight>0</BlockLight>		<!--挡光-->
+		<Beauty>1000</Beauty>		<!--美观-->
+		<Rate>100</Rate>		<!--品阶-->	
+		<Desc>基本的结构建筑，可供人进出房间。张贴了福字，增添了喜庆气息。\n(同方向且连在一起的门视为一个门)</Desc>
+		<Flammability>   <!--燃烧性-->
+			<Flammability>-1</Flammability>   <!--易燃几率-->
+			<FlameSpawnThingDef></FlameSpawnThingDef><!-- 燃烧产物 -->
+			<FlameSpawnChance>0</FlameSpawnChance><!-- 燃烧产物概率 -->
+			<BurningPoint>0</BurningPoint>   <!--燃点-->
+		</Flammability>
+
+		<Building>
+			<OwnerCount>36</OwnerCount>		<!--拥有者数量-->
+			<ShowFree>1</ShowFree>		<!-- 显示这个建筑空闲 -->
+			<NotRandom>1</NotRandom>		<!--不参与随机-->
+			<NoFengshui>0</NoFengshui><!-- 有风水 -->
+			<!--<TerrainAffordanceNeeded>GroundShallowWater</TerrainAffordanceNeeded>		建造地面支持-->
+			<TerrainAffordanceNeeded>All</TerrainAffordanceNeeded>		<!--建造地面支持-->
+			<BePackage>1</BePackage><!-- 可移动 -->
+			<CanMakeRoom>1</CanMakeRoom><!-- 形成房间 -->
+			<IsVirtualBuilding>0</IsVirtualBuilding><!-- 非虚拟建筑 -->
+			<WorkAnimation>shuhua1</WorkAnimation><!-- 制符桌画画 -->
+			<BasePracticeEffectiveness>100</BasePracticeEffectiveness><!-- 筑基速度 -->
+			<RestEffectiveness>10</RestEffectiveness><!-- 睡觉效果 -->
+			<BeMade>
+				<Quality>100</Quality><!-- 品质 -->
+				<!-- <Rate>100</Rate>品阶 -->
+				<WorkToMake>5</WorkToMake>
+			</BeMade>
+			<Drive><!-- 给建筑物增加一个工作计时-->
+				<StuffCategories>
+					<Stuff name = "LingStone"/><!-- 燃料耗尽添加的材料 -->
+				</StuffCategories>
+				<CostStuffCount>100</CostStuffCount><!-- 主材料消耗数量 -->
+				<Duration>1</Duration><!-- 一个主材料标准续时（天） -->
+				<DriveJustProdece>1</DriveJustProdece><!-- 只在有生产需求的时候点燃 -->
+				<RateMin>0</RateMin><!-- 燃料最小品质 -->
+				<RateMax>12</RateMax><!-- 燃料最大品质 -->
+			</Drive>
+		</Building>
+		<Ling>
+			<AddionLing>4000</AddionLing>		<!--聚灵效果（实际2000）-->
+			<AddionRadius>3</AddionRadius>		<!--聚灵半径-附加灵气场开始衰减半径-->
+			<AddionFailing>0.5</AddionFailing>		<!--聚灵衰减-附加灵气场衰减率-->
+			<AddionFailRadius>1</AddionFailRadius>		<!--聚灵衰减半径-附加灵气场最大辐射半径-->
+			
+			<Attenuation>0.1</Attenuation>		<!--灵气衰减率-->
+			<Absorption>0.1</Absorption>		<!--灵气吸取率-->
+			<Accommodate>40</Accommodate>		<!--聚灵值-容纳率-->
+			<LingNum>0</LingNum>		<!-- 初始灵气含量 -->
+		</Ling>
+		<Element>
+			<Kind>None</Kind>
+			<Value>100</Value>     <!-- 五行强度 -->
+			<Radius>1</Radius>		<!-- 五行范围 -->
+			<Failing>0</Failing>
+			<FailRadius>0</FailRadius>	
+		</Element>
+		<Light>
+			<Value>100</Value>		<!--发光强度-->
+			<Failing>1</Failing>		<!--发光衰减-->
+			<FailRadius>10</FailRadius>		<!--发光衰减范围-->
+			<Radius>10</Radius>		<!--发光半径-->
+			<Color>FDCB64FF</Color>		<!--发光颜色7FFFD4-->
+		</Light>
+		<StoryBnts>
+			<li Name="开门" Desc="尝试打开异界裂缝心相之门" Appoint="2"  Script='CS.Wnd_SelectNpc4Map.ShowRPGWorld("RpgArena_YingTian")' WorldFlag="EatJiaozi" Scope="0" Icon="res/Sprs/ui/icon_xixing01"/>
+			<li Name="踹门" Desc="尝试踹开裂缝之门。" Script='local t = bind.ID; CS.Wnd_Message.Show("门中的意念充满危险而强大的气息，确定要踹它吗？（执行该命令会召唤出上古之兽，如果没有做好准备，将有可能导致灭门，请务必三思。）", 2, function(b) if (b ~= "1") then return end local hole = ThingMgr:FindThingByID(t); if (hole == nil) then return end GameUlt.TriggerEvent(10049, nil) GameUlt.CallBoss("Boss_Long") end)' Icon="res/Sprs/ui/icon_chuanshou01"/>
+			<li Name="收集" Desc="将地图上的所有不在迷雾中且非禁用的可以收入小乾坤界的物品收入其中。" Script="Map:CollectToRemoteStorage(bind.Key)" Icon="res/Sprs/ui/icon_hand"/>
+			<li Name="探查" Desc="简单查看了这个入口，发现封界的对面似乎是一个几尽停滞的空间，并无什么危险的迹象。" Cost="1" Appoint="2" Scope="0"  Story="System_EnterQianKunJie1" WorldFlag="FinaleActive" Ani="dazuo" Icon="res/Sprs/ui/icon_gsq"/>
+		</StoryBnts>
+	</ThingDef>
+</List></ThingDefs>

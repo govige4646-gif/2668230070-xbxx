@@ -1,0 +1,473 @@
+<ThingDefs><List>
+
+<ThingDef Type="Plant" Name="MagicHerb" Parent="PlantBase">
+	
+	<ThingName>灵仙草</ThingName>
+	<MaxStack>1</MaxStack>
+	
+	<TexPath>
+	res/Sprs/scene_TemperateForest_plant/scene_lingxiancao01a
+	</TexPath>
+	
+	<Desc>富含灵力的药草，本来十分罕见，可以在[temperature]-40[/temperature]到[temperature]50[/temperature]的范围内生长。需要生长在有一定的灵气地方。中原炼丹峰医仙洞府外，有漫山遍野的灵仙草生长。</Desc>
+	<SelectAble>1</SelectAble>
+	<VisualAble>1</VisualAble>
+	<Beauty>7</Beauty>
+	<Rate>6</Rate>	
+	<UseHitPoints>0</UseHitPoints>
+	<MaxHitPoints>100</MaxHitPoints>
+	
+	<Plant>
+		<WildClusterSizeRangemin>0</WildClusterSizeRangemin>
+		<WildClusterSizeRangemax>0</WildClusterSizeRangemax>
+		<WildClusterRadius>0</WildClusterRadius>
+		
+		<DeciduousLeafInAutumn>0</DeciduousLeafInAutumn>
+		<RipedTexPath>res/Sprs/scene_TemperateForest_plant/scene_lingxiancao01b</RipedTexPath>
+		<HarvestedTexPath></HarvestedTexPath>
+		<LeaflessTexPath></LeaflessTexPath>   
+		<SnowedTexPath></SnowedTexPath>
+		<VisualSizeMin>0.2</VisualSizeMin>
+		<VisualSizeMax>1</VisualSizeMax>	
+		
+		<SowWork>60</SowWork>
+		<SowRenderTags>plant</SowRenderTags>
+		<LifespanFraction>6000</LifespanFraction>
+		<GrowDays>25</GrowDays>
+		<HarvestDays>15</HarvestDays>
+		<RestBegin>19</RestBegin>
+		<RestEnd>4</RestEnd>
+		<WitherAble>0</WitherAble>
+		
+		<TempMin>-40</TempMin>
+		<TempMax>50</TempMax>
+		<LingMin>50</LingMin>
+		<LingMax>400</LingMax>
+		<FertilityMin>1</FertilityMin>
+		<FertilityMax>2</FertilityMax>
+		<GrowGlowMin>0</GrowGlowMin>
+		<GrowGlowMax>80</GrowGlowMax>	
+		<SnowRenderData>
+			<x>1.7</x>
+			<y>3.7</y>
+			<z>1</z>
+		</SnowRenderData>
+	</Plant>
+	<Harvest>
+		<HarvestWork>100</HarvestWork>    
+		<DropWork>50</DropWork>      		
+		<HarvestValueMin>1</HarvestValueMin>  
+		<HarvestFailable>1</HarvestFailable>  
+		    
+		<HarvestTag>
+			<li>Harvest</li>
+		</HarvestTag> 
+		
+		<HarvestItems>
+
+<!--灵材类-->
+		<!--<li>武当mod暂不开
+				<ThingDef>Item_WuDang_HuangJing</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_WuDang_HuangJingFen</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+		
+			<li>
+				<ThingDef>Item_Dan_WuQiNoHunger2</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_Dan_SanHuaHuangJing</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+			-->
+			<li>
+				<ThingDef>Fish_SkySnake</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+			<li>
+				<ThingDef>Fish_SkyFish</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+			<li>
+				<ThingDef>Fish_SkyCrab</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--寒精锭-->
+				<ThingDef>Item_SilverBlock1</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--火精锭-->
+				<ThingDef>Item_CopperBlock1</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--千棱神玉-->
+				<ThingDef>Item_ExtremeJade</ThingDef>
+				<Count>10</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--灵石-->
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>10</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--灵晶-->
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>10</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--原木-->
+				<ThingDef>Item_Wood</ThingDef>
+				<Count>10</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--灵木-->
+				<ThingDef>Item_LingWood</ThingDef>
+				<Count>5</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--梧桐木-->
+				<ThingDef>Item_ParasolWood</ThingDef>
+				<Count>5</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--幽珀-->
+				<ThingDef>Item_SoulCrystalYou</ThingDef>
+				<Count>5</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--宁珀-->
+				<ThingDef>Item_SoulCrystalNing</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--宁珀-->
+				<ThingDef>Item_SoulCrystalLing</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--元灵之魄-->
+				<ThingDef>Item_SoulCrystalYuanLing</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+
+			<li><!--天柱石-->
+				<ThingDef>Item_SkyStone</ThingDef>
+				<Count>10</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--仙灵草-->
+				<ThingDef>Item_MagicHerb</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--赤参-->
+				<ThingDef>Item_RedGinseng</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--人参-->
+				<ThingDef>Item_Ginseng</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--芝草-->
+				<ThingDef>Item_GanodermaLucidum</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--紫芝-->
+				<ThingDef>Item_Ginseng</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--清心草-->
+				<ThingDef>Item_PurpleGanodermaLucidum</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--薄荷-->
+				<ThingDef>Item_Mint</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--灵初露-->
+				<ThingDef>Item_LingWater</ThingDef>
+				<Count>10</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--冬虫-->
+				<ThingDef>Item_WinterWarm</ThingDef>
+				<Count>1</Count>
+				<Rate>0.001</Rate>
+			</li>
+
+			<li><!--夏草-->
+				<ThingDef>Item_SummerHerb</ThingDef>
+				<Count>1</Count>
+				<Rate>0.001</Rate>
+			</li>
+<!--食材类-->
+			<li><!--果脯-->
+				<ThingDef>Item_PreservedFruit</ThingDef>
+				<Count>1</Count>
+				<Rate>0.5</Rate>
+			</li>
+
+			<li><!--莲藕-->
+				<ThingDef>Item_Lotusroot</ThingDef>
+				<Count>1</Count>
+				<Rate>0.5</Rate>
+			</li>
+
+			<li><!--鱼肉-->
+				<ThingDef>Item_FishMeat</ThingDef>
+				<Count>1</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--银杏果-->
+				<ThingDef>Item_Ginkgo</ThingDef>
+				<Count>2</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--蘑菇-->
+				<ThingDef>Item_Mushroom</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--棉花-->
+				<ThingDef>Item_Cotton</ThingDef>
+				<Count>5</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--药草-->
+				<ThingDef>Item_Healroot</ThingDef>
+				<Count>10</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--小麦-->
+				<ThingDef>Item_Wheat</ThingDef>
+				<Count>2</Count>
+				<Rate>1</Rate>
+			</li>
+
+			<li><!--面饼-->
+				<ThingDef>Item_Cake</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--猪妖精肉-->
+				<ThingDef>Item_Yao_BoarMeat</ThingDef>
+				<Count>10</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--蛇胆-->
+				<ThingDef>Item_SnakeGallbladder</ThingDef>
+				<Count>10</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+			<li><!--熊胆-->
+				<ThingDef>Item_BearGallbladder</ThingDef>
+				<Count>10</Count>
+				<Rate>0.05</Rate>
+			</li>
+
+<!--高阶奇物丹药-->
+			<li><!--春节宝箱-->
+				<ThingDef>Item_SpringBox</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+			<!-- 风龙天劫遗骨舍利星髓九转造化 -->
+			<li><!--凤纹古印-->
+				<ThingDef>Item_BossFeng_FengYin</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--黑白色的古玉-->
+				<ThingDef>Item_BossZhuLong_FengYin</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--天劫之息-->
+				<ThingDef>Item_ThunderAir</ThingDef>
+				<Count>10</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--仙人遗骨-->
+				<ThingDef>Item_XianBone</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--神舍利-->
+				<ThingDef>Item_XianBoneBall</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--星髓-->
+				<ThingDef>Item_StarEssence</ThingDef>
+				<Count>10</Count>
+				<Rate>0.005</Rate>
+			</li>
+
+			<li><!--蛟龙的卵-->
+				<ThingDef>Item_LongEgg</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--凤凰的卵-->
+				<ThingDef>Item_FengEgg</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--九转金丹-->
+				<ThingDef>Item_Dan_HundredRefine</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--造化神丹-->
+				<ThingDef>Item_Dan_ExtremeLofty</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+			<li><!--地母灵液-->
+				<ThingDef>Item_EarthEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--邪脉血泉-->
+				<ThingDef>Item_EarthEssence1</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--长生泉-->
+				<ThingDef>Item_LifeStream</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--玄牝珠-->
+				<ThingDef>Item_SoulPearl</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--妖灵血-->
+				<ThingDef>Item_MonsterBlood</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+
+			<li><!--造化玉仔-->
+				<ThingDef>Item_ZaoHuaYuZi</ThingDef>
+				<Count>1</Count>
+				<Rate>0.15</Rate>
+			</li>
+<!-- 五行神药 -->
+			<li>
+				<ThingDef>Item_JinEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_MuEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ShuiEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_HuoEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_TuEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.003</Rate>
+			</li>
+
+		</HarvestItems>
+	</Harvest>
+	<Element>
+		<Kind>Mu</Kind>
+		<Value>2</Value>         
+		<Radius>2</Radius>
+		<Failing>0.7</Failing>
+		<FailRadius>1</FailRadius>
+	</Element>
+	<Ling>
+		<AddionLing>0</AddionLing>
+		<AddionRadius>1</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0.03</Attenuation>
+		<Absorption>0.5</Absorption>
+		<Accommodate>3</Accommodate>
+	</Ling>
+	<Light>
+		<Value>15</Value>
+		<Failing>0.8</Failing>
+		<FailRadius>0</FailRadius>
+		<Radius>1</Radius>
+		<Color>62F8FFFF</Color>
+	</Light>	
+</ThingDef>
+</List></ThingDefs>

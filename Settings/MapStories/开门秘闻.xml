@@ -1,0 +1,1114 @@
+﻿<Stories><List>	
+
+	<Story Name="Story_YiJieLieFeng3"  Parent="BaseFillingStory">
+		<DisplayName>临门</DisplayName>
+		<Desc>尝试和这位道友进行交流！</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>表白</Display> 
+				<DisplayCondition>
+				GameMain:GetMod("XBxx"):BiaoBaiPD()
+				</DisplayCondition>
+				<OKResult>
+				GameMain:GetMod("XBxx"):BiaoBai()
+				</OKResult>
+			</li>
+			<li>
+				<Display>房事</Display> 
+				<OKResult>
+				GameMain:GetMod("XBxx"):JiaoPeiPD()
+				</OKResult>
+			</li>
+			<li>
+				<Display>离开</Display> 
+				<OKResult>
+				me:AddMsg("[NAME]想了想...该做的事都做了，是时候和他道别了。");
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+	<Story Name="Story_YiJieLieFeng2"  Parent="BaseFillingStory">
+		<DisplayName>异界裂缝</DisplayName>
+		<Desc>传说这片破碎的空间诞生于上古第二次仙魔大战，而后消失无踪，谁料时隔多年，竟然再度现世。不过此地异常凶险，如无特殊机缘，就算大罗金仙也会失陷其中。</Desc>
+		<Kind>Story_YiJieLieFeng</Kind>
+		<Selections>
+			<li>
+				<Display>充满喜庆气息的裂缝</Display>
+				<OKResult><![CDATA[	
+					if world:GetWorldFlag(39) == 0 then
+						me:AddMsg(XT("[NAME]尝试用神念靠近裂缝，裂缝中突然传来一阵可怕的吸力，将[NAME]的意识卷入其中。在经过一个光怪陆离的通道后，[NAME]来到一个陌生的世界。"));me:TriggerStory("Secrets_YiJieKaiQi11");
+					else
+						me:AddMsg(XT("[NAME]的行为惹怒了盘踞此处的大凶之物。"));
+						story:FinishSecret();GameUlt.CallBoss("Boss_Feng", nil, world:RandomInt(600, 900));
+					end
+				]]>
+				</OKResult>
+			</li>
+			
+			<li>
+				<Display>充满威严气息的裂缝</Display>
+				<OKResult><![CDATA[	
+					if world:GetWorldFlag(87) == 0 then
+						me:AddMsg(XT("[NAME]尝试用神念靠近裂缝，裂缝中突然传来一阵可怕的吸力，将[NAME]的意识卷入其中。在经过一个光怪陆离的通道后，[NAME]来到一个陌生的世界。"));me:TriggerStory("Secrets_YiJieKaiQi21");
+					else
+						me:AddMsg(XT("[NAME]的行为惹怒了盘踞此处的大凶之物。"));
+						story:FinishSecret();GameUlt.CallBoss("Boss_Zhulong", nil, world:RandomInt(600, 900));
+					end
+				]]>
+				</OKResult>
+			</li>
+
+			<li>
+				<Display>布置封印阵法</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+					]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+
+	<Story Name="MapStory_Item_WuZhongXBxxYou" Parent="BaseFillingStory">
+		<DisplayName>虚无奇点</DisplayName>
+		<Desc>裂缝中的一处奇异节点，可以从虚无奇点中获得一些被遗失的物品。</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>珍奇宝物</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_wupin");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>丹药</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_danyao");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>阵法秘宝</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_mibao");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>功法秘籍</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_gongfamiji");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>龙凤古修</Display> 
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_longfengguxiu");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>裂缝节点</Display>
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("Story_Item_liefengjiedian");
+					]]>	
+
+				</OKResult>
+			</li>
+			<li>
+				<Display>精進修為(耗时百年)</Display>
+				<OKResult>
+					<![CDATA[	
+					
+						me:ModifierProperty("MaxAge",-100);
+						me:AddPracticeResource("Stage",me:GetCurNeckNeed() - 1);
+						me:AddFaith(10000000);
+						me:AddGodPopulation(10000000);
+						me:AddPracticeResource("Experience",100000 * me:GetGLevel());
+						me:AddPracticeResource("Understand",100000 * me:GetGLevel());
+						me:AddPracticeResource("Ling",7000000);
+						GameMain:GetMod("XBxx"):zhujihelian();
+					
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>慢工细活</Display>
+				<OKResult><![CDATA[	
+					me:ModifierProperty("MaxAge",200);
+					GameMain:GetMod("XBxx"):慢工细活();
+				]]>
+				</OKResult>
+			</li>
+			<li>
+				<Display>无欲无求</Display>
+				<OKResult><![CDATA[	
+					me:AddMsg(XT("[NAME]逛了又逛想了又想，这些旁门左道实在是不堪入目。"));
+				]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+	
+	<Story Name="Story_Item_wupin" Parent="BaseFillingStory">
+		<DisplayName>珍奇宝物</DisplayName>
+		<Desc>请选择!</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+
+			<li>
+				<Display>针灸</Display>
+				<OKResult>
+				<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此物发散着一缕奇怪的异世气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_LunHui_DongFangHeShenZhen",1);
+					me:DropAwardItem("SP_Sword2",1);
+					me:DropAwardItem("Item_StarEssence",10);
+					me:DropAwardItem("Item_ParasolWood",10);
+					me:DropAwardItem("Item_SilverBlock1",10);
+					me:DropAwardItem("Item_CopperBlock1",10);
+					me:DropAwardItem("Item_SkyStoneBlock",10);
+					me:DropAwardItem("Item_LingStone",100);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>灵契</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现地上竟有两块蕴有法力的灵契，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_HorseFromLuShu",1);
+					me:DropAwardItem("Item_HorseFromFei",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>镇物</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现周围悬挂着各类惊天奇异镇物，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量抢到了一些奇异镇物。"));
+					me:DropAwardItem("FengShuiItem_YinZhang3",1);
+					me:DropAwardItem("FengShuiItem_YinZhang2",1);
+					me:DropAwardItem("FengShuiItem_YinZhang1",1);
+					me:DropAwardItem("FengShuiItem_ShiTou1",1);
+					me:DropAwardItem("FengShuiItem_Bei1",1);
+					me:DropAwardItem("FengShuiItem_Jian1",1);
+					me:DropAwardItem("FengShuiItem_HuLu1",1);
+					me:DropAwardItem("FengShuiItem_SheLi1",1);		
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>天道本源</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此地充斥着浓烈的天道本源气息，待要细看之时就要被一股莫名之力推出裂缝奇点，好在最后关头[NAME]使出浑身力量恰好搂到了一些天道之物。"));
+					me:DropAwardItem("Item_ThunderAir",1);
+					me:DropAwardItem("Item_BenYuan_None",1);
+					me:DropAwardItem("Item_BenYuan_Jin",1);
+					me:DropAwardItem("Item_BenYuan_Mu",1);
+					me:DropAwardItem("Item_BenYuan_Shui",1);
+					me:DropAwardItem("Item_BenYuan_Huo",1);
+					me:DropAwardItem("Item_BenYuan_Tu",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>返回虚无奇点</Display>
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+					]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+	<Story Name="Story_Item_danyao" Parent="BaseFillingStory">
+		<DisplayName>丹药</DisplayName>
+		<Desc>请选择!</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+			<li>
+				<Display>天道神丹</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此丹发散着一缕天道气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_Dan_TreeEXP",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>玄牝重生丹</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此丹发散着一缕转世之意，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_Dan_ReBorn",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>六道轮回丹</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此丹发散着一缕轮回之意，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_Dan_ReBorn_4",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>造化神丹</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此丹发散着一缕造化气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_Dan_ExtremeLofty",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>造化玉露</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此露发散着一缕造化气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_ZaoHuaYuLu",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>元魂露(治疗魂锁闭)</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此露发散着一缕元神气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_YuanHunLu",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>邪魂露</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此露发散着一缕妖灵气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_YuanHunLu",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>造化玉籽</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此籽发散着一缕造化气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_ZaoHuaYuZi",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>元灵之珀</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此珀发散着一缕元灵气息，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好抓到了此物。"));
+					me:DropAwardItem("Item_SoulCrystalYuanLing",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>重新选择</Display>
+				<OKResult>
+				<![CDATA[	
+					me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+					]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+	<Story Name="Story_Item_mibao" Parent="BaseFillingStory">
+		<DisplayName>阵法秘宝</DisplayName>
+		<Desc>各大门派核心阵法体系和绝世秘宝</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+			<li>
+				<Display>阵法核心（全）</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此地竟收录着各大门派核心阵法传承，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量抢到了一些传承核心。"));
+					me:DropAwardItem("Item_MiBao_QiXingZhenTu",1);
+					me:DropAwardItem("Item_MiBao_ZhuXianZhenTu",1);
+					me:DropAwardItem("Item_MiBao_TianDiWuFangZhenTu",1);
+					me:DropAwardItem("Item_MiBao_LiuYuZhenTu",1);
+					me:DropAwardItem("Item_MiBao_LongXingZhenTu",1);
+					me:DropAwardItem("Item_MiBao_FengHunZhenTu",1);
+					me:DropAwardItem("Item_MiBao_YinYangZhenTu",1);
+					me:DropAwardItem("Item_MiBao_SanYinZhenTu",1);
+					me:DropAwardItem("Item_MiBao_BaMenZhenTu",1);
+					me:DropAwardItem("Item_MiBao_ShenMuZhenTu",1);
+					me:DropAwardItem("Item_MiBao_WuYueZhenTu",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>秘宝胚胎（全）</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此地竟收藏着各类绝世秘宝胚胎，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量抢到了一些绝世胚胎。"));
+					me:DropAwardItem("Item_MiBao_WuDuZhuXianSword",1);
+					me:DropAwardItem("Item_MiBao_BaiLingZhanXianSword",1);
+					me:DropAwardItem("Item_MiBao_ShiErShaShenMoLingSha",1);
+					me:DropAwardItem("Item_MiBao_TianMoHuaXueShenDao",1);
+					me:DropAwardItem("Item_MiBao_YinHunZhu",1);
+					me:DropAwardItem("Item_MiBao_JiuTianYuanYangChi",1);
+					me:DropAwardItem("Item_MiBao_LongXinYinYangGui",1);
+					me:DropAwardItem("Item_MiBao_DaiShenZhu",1);
+					me:DropAwardItem("Item_MiBao_QiJueShenZhen",1);
+					me:DropAwardItem("Item_MiBao_XiXingShenSuo",1);
+					me:DropAwardItem("Item_MiBao_TaiYiFenGuangJian",1);
+					me:DropAwardItem("Item_MiBao_WuqiLeiFu",1);
+					me:DropAwardItem("Item_MiBao_JinFabao",1);
+					me:DropAwardItem("Item_MiBao_MuFabao",1);
+					me:DropAwardItem("Item_MiBao_ShuiFabao",1);
+					me:DropAwardItem("Item_MiBao_HuoFabao",1);
+					me:DropAwardItem("Item_MiBao_TuFabao",1);
+					me:DropAwardItem("Item_MiBao_JinLianShenZuo",1);
+					me:DropAwardItem("Item_MiBao_TunLingShenJian",1);
+					me:DropAwardItem("Item_MiBao_ShenNongDing",1);
+					me:DropAwardItem("Item_MiBao_QingNingFeiYu",1);
+					me:DropAwardItem("Item_MiBao_YuanShenXinJian",1);
+					me:DropAwardItem("Item_MiBao_ZhuXianJian",1);
+					me:DropAwardItem("Item_MiBao_LuXianJian",1);
+					me:DropAwardItem("Item_MiBao_XianXianJian",1);
+					me:DropAwardItem("Item_MiBao_JueXianJian",1);
+					me:DropAwardItem("Item_MiBao_TianLangDing",1);
+					me:DropAwardItem("Item_MiBao_TianShu",1);
+					me:DropAwardItem("Item_MiBao_TianQuan",1);
+					me:DropAwardItem("Item_MiBao_TianJi",1);
+					me:DropAwardItem("Item_MiBao_TianXuan",1);
+					me:DropAwardItem("Item_MiBao_YuHeng",1);
+					me:DropAwardItem("Item_MiBao_KaiYang",1);
+					me:DropAwardItem("Item_MiBao_YaoGuang",1);
+					me:DropAwardItem("Item_MiBao_KuiHuaShenJian",1);
+					
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>奇观核心（全）</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现此地竟收藏着各大门派奇观建造传承，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量抢到了一些传承核心。"));
+					me:DropAwardItem("Item_Wonder_BaBaoGongDe",1);
+					me:DropAwardItem("Item_Wonder_WanDaoZunFaZuo",1);
+					me:DropAwardItem("Item_Wonder_QiQingQingTongShu",1);
+					me:DropAwardItem("Item_Wonder_ZhouTianXingDouPan",1);
+					me:DropAwardItem("Item_Wonder_WuLongXuanJinTa",1);
+					me:DropAwardItem("Item_Wonder_ShuShanJianChi",1);
+					me:DropAwardItem("Item_Wonder_LingYuFeng",1);
+					me:DropAwardItem("Item_Wonder_WanGuXieFaTan",1);
+					me:DropAwardItem("Item_Wonder_XuanCiTianKeng",1);
+					me:DropAwardItem("Item_Wonder_QiShaShenBei",1);
+					me:DropAwardItem("Item_Wonder_XuanYinXBxxQuan",1);
+					me:DropAwardItem("Item_Wonder_YaoZuYiHai",1);
+					me:DropAwardItem("Item_Wonder_QianKunLingJing",1);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>重新选择</Display>
+				<OKResult>
+					<![CDATA[	
+					me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+					]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+	<Story Name="Story_Item_gongfamiji" Parent="BaseFillingStory">
+		<DisplayName>功法秘籍</DisplayName>
+		<Desc>绝世独门秘法</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+			<li>
+				<Display>印法图纸</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]发现这张破纸上竟记载着大量玄妙图案，待要细看之时就要被一股莫名之力推出裂缝奇点，最后关头[NAME]眼睛都淌血了才终于记下几个图案"));
+						world:UnLockJianghuClue(40);
+						world:UnLockJianghuClue(38);
+						world:UnLockJianghuClue(33);
+						world:UnLockJianghuClue(30);
+						world:UnLockJianghuClue(41);
+						world:UnlockBuilding("Building_MagicCushion");
+						world:UnlockBuilding("Building_SleeveSpace");
+						world:UnlockBuilding("Building_XiaoDanLu1");
+						world:UnlockBuilding("Building_XiaoDanLu2");
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>获得功法</Display>
+				<OKResult>	
+				<![CDATA[
+					me:AddMsg(XT("[NAME]在知识的粪坑里滚了一圈。"));
+						me:ModifierProperty("MaxAge",300);
+						me:LearnEsoteric("Other_Esoterica_ZhuLongDan", true);
+						me:LearnEsoteric("Other_Esoterica_LongDan", true);
+						me:LearnEsoteric("Other_Esoterica_FengDan", true);
+						me:LearnEsoteric("God2_Dan", true);
+						me:LearnEsoteric("God2_Fabao", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Ling_Jin", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Ling_Mu", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Ling_Shui", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Ling_Huo", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Ling_Tu", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Sha_Jin", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Sha_Mu", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Sha_Shui", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Sha_Huo", true);
+						me:LearnEsoteric("Esoterica_LingZhi_MiFa_Sha_Tu", true);
+						me:LearnEsoteric("Gong1_Esoterica_1", true);
+						me:LearnEsoteric("Gong1_Esoterica_2", true);
+						me:LearnEsoteric("Gong1_Esoterica_3", true);
+						me:LearnEsoteric("Gong1_Esoterica_5", true);
+						me:LearnEsoteric("Gong1_Esoterica_6", true);
+						me:LearnEsoteric("Gong1_Esoterica_7", true);
+						me:LearnEsoteric("Gong1_Esoterica_8", true);
+						me:LearnEsoteric("Gong1_Esoterica_9", true);
+						me:LearnEsoteric("Gong2_Esoterica_2", true);
+						me:LearnEsoteric("Gong2_Esoterica_3", true);
+						me:LearnEsoteric("Gong2_Esoterica_4", true);
+						me:LearnEsoteric("Gong2_Esoterica_5", true);
+						me:LearnEsoteric("Gong2_Esoterica_7", true);
+						me:LearnEsoteric("Gong2_Esoterica_8", true);
+						me:LearnEsoteric("Gong2_Esoterica_9", true);
+						me:LearnEsoteric("Gong2_Esoterica_10", true);
+						me:LearnEsoteric("Gong3_Esoterica_2", true);
+						me:LearnEsoteric("Gong3_Esoterica_3", true);
+						me:LearnEsoteric("Gong3_Esoterica_5", true);
+						me:LearnEsoteric("Gong3_Esoterica_6", true);
+						me:LearnEsoteric("Gong3_Esoterica_7", true);
+						me:LearnEsoteric("Gong3_Esoterica_8", true);
+						me:LearnEsoteric("Gong3_Esoterica_9", true);
+						me:LearnEsoteric("Gong3_Esoterica_10", true);
+						me:LearnEsoteric("Gong3_Esoterica_11", true);
+						me:LearnEsoteric("Gong3_Esoterica_12", true);
+						me:LearnEsoteric("Gong3_Esoterica_13", true);
+						me:LearnEsoteric("Gong3_Esoterica_14", true);
+						me:LearnEsoteric("Gong3_Esoterica_15", true);
+						me:LearnEsoteric("Gong3_Esoterica_16", true);
+						me:LearnEsoteric("Gong3_Esoterica_17", true);
+						me:LearnEsoteric("Gong3_Esoterica_18", true);
+						me:LearnEsoteric("Gong3_Esoterica_19", true);
+						me:LearnEsoteric("Gong4_Esoterica_1", true);
+						me:LearnEsoteric("Gong4_Esoterica_2", true);
+						me:LearnEsoteric("Gong4_Esoterica_3", true);
+						me:LearnEsoteric("Gong4_Esoterica_4", true);
+						me:LearnEsoteric("Gong4_Esoterica_6", true);
+						me:LearnEsoteric("Gong4_Esoterica_7", true);
+						me:LearnEsoteric("Gong4_Esoterica_8", true);
+						me:LearnEsoteric("Gong4_Esoterica_9", true);
+						me:LearnEsoteric("Gong4_Esoterica_10", true);
+						me:LearnEsoteric("Gong4_Esoterica_11", true);
+						me:LearnEsoteric("Gong4_Esoterica_12", true);
+						me:LearnEsoteric("Gong5_Esoterica_1", true);
+						me:LearnEsoteric("Gong5_Esoterica_2", true);
+						me:LearnEsoteric("Gong5_Esoterica_3", true);
+						me:LearnEsoteric("Gong5_Esoterica_4", true);
+						me:LearnEsoteric("Gong5_Esoterica_5", true);
+						me:LearnEsoteric("Gong5_Esoterica_6", true);
+						me:LearnEsoteric("Gong5_Esoterica_7", true);
+						me:LearnEsoteric("Gong5_Esoterica_8", true);
+						me:LearnEsoteric("Gong5_Esoterica_9", true);
+						me:LearnEsoteric("Gong5_Esoterica_10", true);
+						me:LearnEsoteric("Gong5_Esoterica_11", true);
+						me:LearnEsoteric("Gong5_Esoterica_12", true);
+						me:LearnEsoteric("Gong6_Esoterica_1", true);
+						me:LearnEsoteric("Gong6_Esoterica_2", true);
+						me:LearnEsoteric("Gong6_Esoterica_3", true);
+						me:LearnEsoteric("Gong6_Esoterica_4", true);
+						me:LearnEsoteric("Gong6_Esoterica_5", true);
+						me:LearnEsoteric("Gong6_Esoterica_6", true);
+						me:LearnEsoteric("Gong6_Esoterica_7", true);
+						me:LearnEsoteric("Gong6_Esoterica_8", true);
+						me:LearnEsoteric("Gong6_Esoterica_9", true);
+						me:LearnEsoteric("Gong6_Esoterica_10", true);
+						me:LearnEsoteric("Gong6_Esoterica_11", true);
+						me:LearnEsoteric("Gong6_Esoterica_12", true);
+						me:LearnEsoteric("Gong6_Esoterica_13", true);
+						me:LearnEsoteric("Gong6_Esoterica_14", true);
+						me:LearnEsoteric("Gong7_Esoterica_1", true);
+						me:LearnEsoteric("Gong7_Esoterica_2", true);
+						me:LearnEsoteric("Gong7_Esoterica_5", true);
+						me:LearnEsoteric("Gong7_Esoterica_6", true);
+						me:LearnEsoteric("Gong7_Esoterica_7", true);
+						me:LearnEsoteric("Gong7_Esoterica_9", true);
+						me:LearnEsoteric("Gong7_Esoterica_10", true);
+						me:LearnEsoteric("Gong7_Esoterica_11", true);
+						me:LearnEsoteric("Gong7_Esoterica_12", true);
+						me:LearnEsoteric("Gong7_Esoterica_13", true);
+						me:LearnEsoteric("Gong8_Esoterica_1", true);
+						me:LearnEsoteric("Gong8_Esoterica_2", true);
+						me:LearnEsoteric("Gong8_Esoterica_3", true);
+						me:LearnEsoteric("Gong8_Esoterica_4", true);
+						me:LearnEsoteric("Gong8_Esoterica_5", true);
+						me:LearnEsoteric("Gong8_Esoterica_6", true);
+						me:LearnEsoteric("Gong8_Esoterica_7", true);
+						me:LearnEsoteric("Gong8_Esoterica_8", true);
+						me:LearnEsoteric("Gong8_Esoterica_9", true);
+						me:LearnEsoteric("Gong8_Esoterica_10", true);
+						me:LearnEsoteric("Gong8_Esoterica_11", true);
+						me:LearnEsoteric("Gong8_Esoterica_12", true);
+						me:LearnEsoteric("Gong8_Esoterica_13", true);
+						me:LearnEsoteric("Gong9_Esoterica_1", true);
+						me:LearnEsoteric("Gong9_Esoterica_2", true);
+						me:LearnEsoteric("Gong9_Esoterica_3", true);
+						me:LearnEsoteric("Gong9_Esoterica_4", true);
+						me:LearnEsoteric("Gong9_Esoterica_5", true);
+						me:LearnEsoteric("Gong9_Esoterica_6", true);
+						me:LearnEsoteric("Gong9_Esoterica_7", true);
+						me:LearnEsoteric("Gong9_Esoterica_8", true);
+						me:LearnEsoteric("Gong9_Esoterica_9", true);
+						me:LearnEsoteric("Gong9_Esoterica_10", true);
+						me:LearnEsoteric("Gong9_Esoterica_11", true);
+						me:LearnEsoteric("Gong9_Esoterica_12", true);
+						me:LearnEsoteric("Gong9_Esoterica_13", true);
+						me:LearnEsoteric("Gong9_Esoterica_14", true);
+						me:LearnEsoteric("Gong10_Esoterica_1", true);
+						me:LearnEsoteric("Gong10_Esoterica_2", true);
+						me:LearnEsoteric("Gong10_Esoterica_3", true);
+						me:LearnEsoteric("Gong10_Esoterica_4", true);
+						me:LearnEsoteric("Gong10_Esoterica_5", true);
+						me:LearnEsoteric("Gong10_Esoterica_7", true);
+						me:LearnEsoteric("Gong10_Esoterica_8", true);
+						me:LearnEsoteric("Gong10_Esoterica_9", true);
+						me:LearnEsoteric("Gong10_Esoterica_10", true);
+						me:LearnEsoteric("Gong11_Esoterica_1", true);
+						me:LearnEsoteric("Gong11_Esoterica_2", true);
+						me:LearnEsoteric("Gong11_Esoterica_3", true);
+						me:LearnEsoteric("Gong11_Esoterica_4", true);
+						me:LearnEsoteric("Gong11_Esoterica_5", true);
+						me:LearnEsoteric("Gong11_Esoterica_6", true);
+						me:LearnEsoteric("Gong11_Esoterica_7", true);
+						me:LearnEsoteric("Gong11_Esoterica_8", true);
+						me:LearnEsoteric("Gong11_Esoterica_9", true);
+						me:LearnEsoteric("Gong11_Esoterica_10", true);
+						me:LearnEsoteric("Gong11_Esoterica_11", true);
+						me:LearnEsoteric("Gong11_Esoterica_12", true);
+						me:LearnEsoteric("Gong11_Esoterica_13", true);
+						me:LearnEsoteric("Gong11_Esoterica_14", true);
+						me:LearnEsoteric("Gong11_Esoterica_15", true);
+						me:LearnEsoteric("Gong12_Esoterica_1", true);
+						me:LearnEsoteric("Gong12_Esoterica_2", true);
+						me:LearnEsoteric("Gong12_Esoterica_3", true);
+						me:LearnEsoteric("Gong12_Esoterica_4", true);
+						me:LearnEsoteric("Gong12_Esoterica_5", true);
+						me:LearnEsoteric("Gong12_Esoterica_6", true);
+						me:LearnEsoteric("Gong12_Esoterica_7", true);
+						me:LearnEsoteric("Gong12_Esoterica_8", true);
+						me:LearnEsoteric("Gong12_Esoterica_9", true);
+						me:LearnEsoteric("Gong12_Esoterica_10", true);
+						me:LearnEsoteric("Gong12_Esoterica_11", true);
+						
+						me:LearnEsoteric("Gong1_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong1_LvUpEsoterica_9", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_9", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_10", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_11", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_12", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_13", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_14", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_15", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_16", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_17", true);
+						me:LearnEsoteric("Gong8_LvUpEsoterica_18", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_9", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_10", true);
+						me:LearnEsoteric("Gong9_LvUpEsoterica_11", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong10_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_11", true);
+						me:LearnEsoteric("Gong11_LvUpEsoterica_13", true);
+						me:LearnEsoteric("Gong2_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong2_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong2_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong2_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong2_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_9", true);
+						me:LearnEsoteric("Gong3_LvUpEsoterica_10", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_9", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_10", true);
+						me:LearnEsoteric("Gong4_LvUpEsoterica_11", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong5_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong6_LvUpEsoterica_8", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_5", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_6", true);
+						me:LearnEsoteric("Gong7_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong12_LvUpEsoterica_1", true);
+						me:LearnEsoteric("Gong12_LvUpEsoterica_2", true);
+						me:LearnEsoteric("Gong12_LvUpEsoterica_3", true);
+						me:LearnEsoteric("Gong12_LvUpEsoterica_4", true);
+						me:LearnEsoteric("Gong12_LvUpEsoterica_7", true);
+						me:LearnEsoteric("Gong13_Esoterica_Dan", true);
+						me:LearnEsoteric("Gong13_Esoterica_Fabao1", true);
+						me:LearnEsoteric("Gong13_Esoterica_Fabao2", true);
+						me:LearnEsoteric("Gong13_Esoterica_3", true);
+						me:LearnEsoteric("Gong13_Esoterica_5", true);
+						me:LearnEsoteric("Gong13_Esoterica_6", true);
+						me:LearnEsoteric("Gong13_Esoterica_9", true);
+						me:LearnEsoteric("Gong13_Esoterica_10", true);
+						me:LearnEsoteric("Gong13_Esoterica_11", true);
+						me:LearnEsoteric("Gong13_Esoterica_13", true);
+						me:LearnEsoteric("Gong13_Esoterica_16", true);
+						me:LearnEsoteric("Gong13_Esoterica_17", true);
+						me:LearnEsoteric("Gong13_Esoterica_18", true);
+						me:LearnEsoteric("Gong13_Esoterica_20", true);
+						me:LearnEsoteric("Gong13_Esoterica_23", true);
+						me:LearnEsoteric("Gong13_Esoterica_24", true);
+						me:LearnEsoteric("Gong13_Esoterica_26", true);
+						me:LearnEsoteric("Gong13_Esoterica_27", true);
+						me:LearnEsoteric("Gong13_Esoterica_28", true);
+						me:LearnEsoteric("Gong13_Esoterica_29", true);
+						me:LearnEsoteric("Gong13_Esoterica_30", true);
+						me:LearnEsoteric("Gong13_Esoterica_31", true);
+
+						me:LearnEsoteric("DanFang_1", true);
+						me:LearnEsoteric("DanFang_2", true);
+						me:LearnEsoteric("DanFang_3", true);
+						me:LearnEsoteric("DanFang_4", true);
+						me:LearnEsoteric("DanFang_5", true);
+						me:LearnEsoteric("DanFang_6", true);
+						me:LearnEsoteric("DanFang_7", true);
+						me:LearnEsoteric("DanFang_8", true);
+						me:LearnEsoteric("DanFang_9", true);
+						me:LearnEsoteric("YaoGuai_Bible", true);
+						me:LearnEsoteric("Emotion_Bible", true);
+						me:LearnEsoteric("Magic_FengshuiItemOpen", true);
+						me:LearnEsoteric("Magic_GanLingShu", true);
+						me:LearnEsoteric("Magic_BuildMine", true);
+						me:LearnEsoteric("Magic_RebornSelf", true);
+						me:LearnEsoteric("Magic_SoulCrystalYouPowerUp", true);
+						me:LearnEsoteric("Magic_SoulCrystalLingPowerUp", true);
+						me:LearnEsoteric("Magic_MakeSoulCrystal", true);
+						me:LearnEsoteric("Magic_MakePuppet", true);
+						me:LearnEsoteric("Magic_BuidPuppet", true);
+						me:LearnEsoteric("SeachSoul", true);
+						me:LearnEsoteric("Magic_AbsorbLing_Aoe_1", true);
+						me:LearnEsoteric("Magic_AbsorbLing_Thing_1", true);
+						me:LearnEsoteric("Magic_AbsorbLing_Item_1", true);
+						me:LearnEsoteric("Magic_Healing_Damage_1", true);
+						me:LearnEsoteric("Magic_BuildBody_1", true);
+						me:LearnEsoteric("Magic_RobBodyHigh_1", true);
+						me:LearnEsoteric("Magic_AbsorbGong_5_1", true);
+						me:LearnEsoteric("Magic_AbsorbGong_6_1", true);
+						me:LearnEsoteric("Magic_AbsorbGong_9_1", true);
+						me:LearnEsoteric("Magic_AbsorbGong_9_2", true);
+						me:LearnEsoteric("Magic_AbsorbGong_10_1", true);
+						me:LearnEsoteric("Magic_LingStoneMake_1", true);
+						me:LearnEsoteric("Magic_LingCrystalMake_1", true);
+						me:LearnEsoteric("Magic_Prophesy_1", true);
+						me:LearnEsoteric("Magic_Prophesy_MapStory_1", true);
+						me:LearnEsoteric("Magic_LiuRenShensuan", true);
+						me:LearnEsoteric("Magic_PrayForRain_1", true);
+						me:LearnEsoteric("Magic_PrayForSun_1", true);
+						me:LearnEsoteric("Magic_PrayForWeather", true);
+						me:LearnEsoteric("Magic_Healing_Physique_1", true);
+						me:LearnEsoteric("Magic_Healing_Intelligence_1", true);
+						me:LearnEsoteric("Magic_Healing_Charisma_1", true);
+						me:LearnEsoteric("Magic_Healing_Perception_1", true);
+						me:LearnEsoteric("Magic_JieHuiDaoPowerUp", true);
+
+						me:LearnEsoteric("FightSkillEsoterica_1", true);
+						me:LearnEsoteric("FightSkillEsoterica_2", true);
+						me:LearnEsoteric("FightSkillEsoterica_3", true);
+						me:LearnEsoteric("FightSkillEsoterica_4", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong1_1", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong3_1", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong4_1", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong4_2", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong4_3", true);
+						me:LearnEsoteric("FightSkillEsoterica_Gong9_1", true);
+						
+						me:LearnEsoteric("Magic_MakeHorse_1", true);
+						me:LearnEsoteric("Magic_WanWuTongLing1", true);
+						me:LearnEsoteric("Magic_WanWuTongLing2", true);
+						me:LearnEsoteric("Magic_ZaoHuaSuTi", true);
+						me:LearnEsoteric("Magic_YuanLing", true);
+
+						me:LearnEsoteric("Esoterica_MiBao_1", true);
+						me:LearnEsoteric("Esoterica_MiBao_2", true);
+						me:LearnEsoteric("Esoterica_MiBao_3", true);
+						me:LearnEsoteric("Esoterica_MiBao_4", true);
+						me:LearnEsoteric("Esoterica_MiBao_5", true);
+						me:LearnEsoteric("Esoterica_MiBao_6", true);
+						me:LearnEsoteric("Esoterica_MiBao_7", true);
+						me:LearnEsoteric("Esoterica_MiBao_8", true);
+						me:LearnEsoteric("Esoterica_MiBao_9", true);
+						me:LearnEsoteric("Esoterica_MiBao_10", true);
+						me:LearnEsoteric("Esoterica_MiBao_11", true);
+
+						me:LearnEsoteric("Esoterica_LunHui1", true);
+						me:LearnEsoteric("Esoterica_LunHui2", true);
+						me:LearnEsoteric("Esoterica_LunHui3", true);
+						me:LearnEsoteric("Esoterica_LunHui4", true);
+						me:LearnEsoteric("Esoterica_LunHui5", true);
+						me:LearnEsoteric("Other_Esoterica_DanXia1", true);
+						me:LearnEsoteric("Other_Esoterica_DanXia2", true);
+						me:LearnEsoteric("Other_Esoterica_DengXian1", true);
+						me:LearnEsoteric("Other_Esoterica_JiuHua", true);
+						me:LearnEsoteric("Other_Esoterica_LongHu1", true);
+						me:LearnEsoteric("Other_Esoterica_LongHu2", true);
+						me:LearnEsoteric("Other_Esoterica_ChiLianYuan", true);
+						me:LearnEsoteric("Other_Esoterica_ChiLianYuan1", true);
+						me:LearnEsoteric("Other_Esoterica_XuanKong", true);
+						me:LearnEsoteric("Other_Esoterica_ShanHeJue", true);
+						me:LearnEsoteric("Other_Esoterica_FenShen1", true);
+						me:LearnEsoteric("Other_Esoterica_FenShen2", true);
+						me:LearnEsoteric("Other_Esoterica_FenShen3", true);
+						me:LearnEsoteric("Other_Esoterica_FenShen4", true);
+						me:LearnEsoteric("Other_Esoterica_YanHuangTongShi", true);
+
+						me:LearnEsoteric("SpellEsoterica_1", true);
+						me:LearnEsoteric("SpellEsoterica_2", true);
+						me:LearnEsoteric("SpellEsoterica_3", true);
+						me:LearnEsoteric("SpellEsoterica_4", true);
+						me:LearnEsoteric("SpellEsoterica_5", true);
+						me:LearnEsoteric("SpellEsoterica_6", true);
+
+						me:LearnEsoteric("Esoterica_ZhenFa_1", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_2", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_3", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_4", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_5", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_6", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_7", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_8", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_9", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_10", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_11", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_12", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_13", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_14", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_15", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_16", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_17", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_18", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_19", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_20", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_21", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_22", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_23", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_24", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_25", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_26", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_27", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit1", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit2", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit3", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit4", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit5", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit6", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit7", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit8", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit9", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit10", true);
+						me:LearnEsoteric("Esoterica_ZhenFa_Suit11", true);
+						
+						
+						me:UnlockGodGuard("Guard_Other_1");
+						me:UnlockGodGuard("Guard_Other_2");
+						me:UnlockGodGuard("Guard_Other_3");
+						me:UnLockGodCityBuilding("GodCity_ThunderDefend");
+						me:UnLockGodCityBuilding("GodCity_Housing_Lv2");
+						me:UnLockGodCityBuilding("GodCity_Housing_Lv2_2");
+						me:UnLockGodCityBuilding("GodCity_HongChenKuHai");
+						me:UnLockGodCityBuilding("GodCity_FengShenTai");
+						]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>书籍</Display>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME]在桌子上发现了一捆被特殊手法封印的怪异书刊，待要细看之时就要被一股莫名之力推出裂缝奇点，但在最后关头[NAME]使出浑身力量恰好拔出来了几本看起来很神妙的古册"));
+					me:DropAwardItem("Item_GodPractice_MiJuan",1);
+					me:DropAwardItem("Item_WhiteHair",1);
+					me:DropAwardItem("Item_TaiYiMiDian",1);
+					me:DropAwardItem("Item_SuperPartItem",1);
+					me:DropEsoteric("ShangGuYiWen_2");
+					me:DropEsoteric("ShangGuYiWen_1");
+					me:ModifierProperty("GodPractice_GodPowerAddV",-90,0);
+					]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>迎春图册+三洞玉函</Display>
+				<OKResult>
+				<![CDATA[	
+					me:AddMsg(XT("[NAME]获得了 迎春图册+三洞玉函。"));
+					me:DropEsoteric("SpellEsoterica_6");
+					me:DropEsoteric("SpellEsoterica_1");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>剑符录+神剑符+玄符录+遮天符+神咒符+天甲符</Display>
+				<OKResult>
+				<![CDATA[	
+					me:AddMsg(XT("[NAME]获得了 剑符录+神剑符+玄符录+遮天符+神咒符+天甲符+神剑符。"));me:DropEsoteric("Gong12_Esoterica_3");me:DropEsoteric("Gong12_LvUpEsoterica_1");me:DropEsoteric("Gong12_Esoterica_2");me:DropEsoteric("Gong12_LvUpEsoterica_4");me:DropEsoteric("Gong12_LvUpEsoterica_3");me:DropEsoteric("Gong12_LvUpEsoterica_2");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>无上神符+借天符+通天符法+咒符录+通符书</Display>
+				<OKResult>
+				<![CDATA[	
+					me:AddMsg(XT("[NAME]获得了 无上神符+借天符+通天符法+咒符录+玄符录+通符书。"));me:DropEsoteric("Gong12_Esoterica_7");me:DropEsoteric("Gong12_Esoterica_6");me:DropEsoteric("Gong12_Esoterica_5");me:DropEsoteric("Gong12_Esoterica_4");me:DropEsoteric("Gong12_Esoterica_1");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>重新选择</Display>
+				<OKResult>
+				<![CDATA[	
+					me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+				]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+	<Story Name="Story_Item_longfengguxiu" Parent="BaseFillingStory">
+		<DisplayName>龙凤古修</DisplayName>
+		<Desc>请选择!</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+			<li>
+				<Display>※难民路过※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※难民※已到达，请妥善招待");GameUlt.TriggerEvent(28, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※行走商人※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※行走商人※已到达，请妥善招待");
+				CS.XiaWorld.TradeMgr.Instance.WalkTrader:AddTraderNpc(tostring(CS.WorldLuaHelper().DaySecond));
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※观察者※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※观察者※已到达，请妥善招待");GameUlt.TriggerEvent(48, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※精怪※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※精怪※已到达，请妥善招待");GameUlt.TriggerEvent(105, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※鹿蜀※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※鹿蜀※已到达，请妥善招待");GameUlt.TriggerEvent(22, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※蜚※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("※蜚※已到达，请妥善招待");GameUlt.TriggerEvent(21, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※妖龙直袭※</Display>
+				<OKResult>
+				<![CDATA[	
+					GameUlt.TriggerEvent(10049, nil);
+					me:AddMsg("有一条泥鳅钻了出来。");
+					story:FinishSecret();GameUlt.CallBoss("Boss_long");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※凶凤直袭※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("有一只小鸟来到了你的门派。");
+				story:FinishSecret();GameUlt.CallBoss("Boss_Feng");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※烛龙直袭※</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("有一只小蛇来到了你的门派。");
+				story:FinishSecret();GameUlt.CallBoss("Boss_Zhulong");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※古修直袭※</Display>
+				<OKResult>
+				<![CDATA[
+					me:AddMsg(XT("有一群仙友不怀好意的降临了你的门派"));
+					me:AddEnemy(world:RandomInt(2,5),world:RandomFloat(0,1));
+					for i = 1, world:RandomInt(6,12) do
+						world:AddDaNeng("DaNeng_SpDropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","TongYong_DropList","DaNeng_ZhengFa_EsotericDropList","DaNeng_GodPractice");
+					end
+					local tb = {}
+					world:GetDaNeng(tb);
+					for k,v in pairs(tb) do
+						GameUlt.CallDaNeng(v.Name, world:RandomInt(10,20), v);
+					end
+				]]>	
+				</OKResult>
+			</li>
+			<li>
+				<Display>※貊妖入侵※DLC</Display>
+				<OKResult>
+				<![CDATA[	
+				me:AddMsg("必须有竹林DLC才能执行");GameUlt.TriggerEvent(40005, nil);
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>重新选择</Display>
+				<OKResult>
+				<![CDATA[	
+				me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+				]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	<Story Name="Story_Item_liefengjiedian" Parent="BaseFillingStory">
+		<DisplayName>裂缝节点</DisplayName>
+		<Desc>此处空间散布着无数诡秘莫测的异世界裂缝节点</Desc>
+		<Kind>None</Kind>		
+		<Selections>
+			<li>
+				<Display>※比武演练※</Display>
+				<OKResult>
+				<![CDATA[	
+				CS.Wnd_SelectNpc4Map.ShowRPGWorld("RpgArena");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※应天战场※</Display>
+				<OKResult>
+				<![CDATA[	
+				CS.Wnd_SelectNpc4Map.ShowRPGWorld("RpgArena_YingTian");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※界间之界※</Display>
+				<OKResult>
+				<![CDATA[	
+				world:UnLockWorld("RpgTower");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>※颠倒乾坤※</Display>
+				<OKResult>
+				<![CDATA[	
+				RPGMapMgr:EnterRPGWorld({me.npcObj}, "RpgQianKun");world:UnLockWorld("RpgTower");
+				]]>		
+				</OKResult>
+			</li>
+			<li>
+				<Display>重新选择</Display>
+				<OKResult>
+				<![CDATA[	
+				me:TriggerStory("MapStory_Item_WuZhongXBxxYou");
+				]]>	
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+</List></Stories>

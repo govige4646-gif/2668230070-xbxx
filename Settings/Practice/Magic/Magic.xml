@@ -1,0 +1,74 @@
+<Magics><List>
+	<Magic Name="JieHuiDaoPowerUp">
+		<DisplayName>道淬之法</DisplayName>
+		<Desc>对一个物品使用，消耗劫灰一个，有几率提高物品阶级1阶。</Desc>
+		<Icon>res/Sprs/ui/icon_daocui01</Icon>
+		<Param1>10</Param1><!--所需时间-->
+		<CostLing>3000</CostLing>
+		<CMD>DaoCuiPowerUp</CMD>
+		<SelectType>DaoCuiPowerUp</SelectType>
+	</Magic>
+
+	<Magic Name="SoulCrystalYouPowerUp">
+		<DisplayName>幽淬之法</DisplayName>
+		<Desc>对一个物品使用，消耗幽珀一个，有几率提高物品阶级1阶。-</Desc>
+		<Icon>res\Sprs\ui\icon_youcui01</Icon>
+		<Param1>10</Param1><!--所需时间-->
+		<CostLing>3000</CostLing>
+		<CMD>SoulCrystalYouPowerUp</CMD>
+		<SelectType>SoulCrystalYouPowerUp</SelectType>
+	</Magic>
+
+	<Magic Name="SeachSoul">
+		<DisplayName>搜魂大法</DisplayName>
+		<Desc>对弥留中的角色使用，有一定的概率得到他的功法秘籍或者其他知识。在凶煞之地施展会提高获取信息的概率。-</Desc>
+		<Icon>res\Sprs\ui\icon_souhun01</Icon>
+		<Kind>Bad</Kind>
+		<Param1>10</Param1><!--所需时间-->
+		<CostLing>10</CostLing>
+		<Penalty>1</Penalty>
+		<ScoreBase>-20</ScoreBase>
+		<ScoreBad>20</ScoreBad>
+		<CMD>SeachSoul</CMD>
+		<SelectType>DieStay</SelectType>
+	</Magic>
+
+	<Magic Name="SoulCrystalLingPowerUp">
+		<DisplayName>灵淬之法</DisplayName>
+		<Desc>对一个物品使用，消耗灵珀一个，有几率提高物品的灵气容纳率（如果是法宝则会提高其灵气容量）。-</Desc>
+		<Icon>res\Sprs\ui\icon_lingcui01</Icon>
+		<Param1>10</Param1><!--所需时间-->
+		<CostLing>3000</CostLing>
+		<CMD>SoulCrystalLingPowerUp</CMD>
+		<SelectType>SoulCrystalLingPowerUp</SelectType>
+	</Magic>
+
+	<Magic Name="AbsorbGong_5">
+		<DisplayName>他化自在大法</DisplayName>
+		<Desc>对一个无修为的人形活物施法，当目标处在极端情绪时（160以上或40以下），就可以从中获得参悟与修为。神通一旦释放就会持续作用，目标的情绪越极端，神通的效果就越强。-\n每对一个目标施展，自身心情与心境的基础值就会降低一些，目标则会因此变得更容易激动易怒。对已经释放的目标再次释放，可以收回神通。</Desc>
+		<Icon>res\Sprs\ui\icon_tahuazizai01</Icon>
+		<Ani>shentong2</Ani>
+		<Param1>4.2</Param1><!--施法时间   提供修为的速度 = 目标魅力  *  |140 -目标情绪| *  0.005/ 秒    提供参悟的速度 = 目标魅力  *  |140 -目标情绪| *  0.005/ 秒-->
+		<Param2>0.01</Param2>	
+		<CostLing>0</CostLing>
+		<CostAge>0</CostAge>
+		<!--<CheckFlag>FLAG_AbsorbGong_5</CheckFlag>-->
+		<CMD>AbsorbGong_5</CMD><!--他化自在-->
+		<SelectType>Npc</SelectType>
+	</Magic>
+	
+	<Magic Name="Magic_MakeHorse" Type="Class">
+		<DisplayName>封灵术</DisplayName>
+		<Desc>对低于自己境界的昏迷或倒地的妖兽使用，将其封印为灵契。</Desc>
+		<Icon>res\Sprs\ui\icon_YaoShouFengYin01</Icon>
+		<SelectMode>Single</SelectMode>
+		<TargetAni>dazuo</TargetAni>
+		<Param1>3</Param1> <!-- 读条时间 -->
+		<SelectTarget>Npc</SelectTarget>
+		<CostLing>10</CostLing>
+		<ClassName>Magic_JY2Horse</ClassName>
+		<ShowInPAttacker>1</ShowInPAttacker>
+		<TargetDesc>请选择一个昏迷的妖兽</TargetDesc>
+	</Magic>
+	
+</List></Magics>
